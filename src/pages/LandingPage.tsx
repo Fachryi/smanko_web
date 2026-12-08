@@ -122,6 +122,7 @@ const HERO_SLIDES = [
     headline: 'Bergabung Bersama',
     headline2: 'Juara Kami',
     sub: 'Menjadi Legenda Olahraga Masa Depan.',
+    note: 'Jelajahi cabang olahraga unggulan dan temukan bakat terbaikmu bersama pelatih berpengalaman.',
     ctas: [
       { label: 'Cabang Olahraga', target: 'cabor' },
     ],
@@ -131,6 +132,7 @@ const HERO_SLIDES = [
     headline: 'Sistem Penilaian',
     headline2: 'Terukur & Transparan',
     sub: 'Setiap perkembangan siswa dicatat secara digital — dari keterampilan teknis hingga prestasi kompetisi nasional dan internasional.',
+    note: 'Setiap nilai keterampilan, prestasi, dan kehadiran tercatat rapi dan dapat dipantau secara transparan.',
     ctas: [
       { label: 'Klasemen', target: 'klasemen' },
     ],
@@ -140,6 +142,7 @@ const HERO_SLIDES = [
     headline: 'Galeri Juara',
     headline2: 'Di Pentas Dunia',
     sub: 'Dokumentasi prestasi siswa SMANKO dari pentas kecamatan hingga internasional.',
+    note: 'Telusuri dokumentasi kemenangan dan lokasi pembinaan atlet dari tingkat daerah hingga internasional.',
     ctas: [
       { label: 'Galeri', target: 'galeri' },
       { label: 'Lokasi', target: 'lokasi' },
@@ -401,39 +404,6 @@ function Top3Sidebar({ caborList }: { caborList: any[] }) {
       </div>
     </div>
   );
-}
-
-/* ════════════════════════════════════════════════════════════
-   COUNTUP ANIMATION
-   ════════════════════════════════════════════════════════════ */
-function CountUp({ value, suffix = '', duration = 2000 }: { value: number; suffix?: string; duration?: number }) {
-  const [display, setDisplay] = useState(0)
-  const prevRef = useRef(0)
-  const rafRef = useRef<number>()
-
-  useEffect(() => {
-    const startVal = prevRef.current
-    const diff = value - startVal
-    if (diff === 0) return
-    const startTime = performance.now()
-
-    const step = (now: number) => {
-      const elapsed = now - startTime
-      const progress = Math.min(elapsed / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3)
-      setDisplay(Math.round(startVal + diff * eased))
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(step)
-      } else {
-        prevRef.current = value
-      }
-    }
-
-    rafRef.current = requestAnimationFrame(step)
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current) }
-  }, [value, duration])
-
-  return <>{display}{suffix}</>
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -762,15 +732,6 @@ export default function LandingPage() {
 
   useEffect(() => { setPage(1); setSelectedSiswaDetail(null) }, [search, caborFilter])
 
-  /* ─── Stat numbers ─── */
-  const stats = data?.stats
-  const statCards = [
-    { icon: <Users size={18} />, val: loading ? '—' : <CountUp value={stats?.total_siswa ?? 0} />, label: 'Siswa Aktif' },
-    { icon: <Zap size={18} />, val: loading ? '—' : <CountUp value={stats?.total_cabor ?? 0} />, label: 'Cabang Olahraga' },
-    { icon: <Trophy size={18} />, val: loading ? '—' : <CountUp value={stats?.total_berprestasi ?? 0} />, label: 'Siswa Berprestasi' },
-    { icon: <Medal size={18} />, val: loading ? '—' : <CountUp value={stats?.total_pelatih ?? 0} />, label: 'Pelatih Aktif' },
-  ]
-
   /* ─── RENDER ─── */
   return (
     <div style={{ fontFamily: "'Poppins', sans-serif", minHeight: '100vh', background: '#f0f4ff', overflowX: 'clip', width: '100%' }}>
@@ -890,6 +851,11 @@ export default function LandingPage() {
                 Login Portal →
               </button>
             </div>
+
+            {/* Keterangan slide — berganti mengikuti tombol */}
+            <p key={`note-${slide}`} className="lp-hero-note lp-slide-fade">
+              {HERO_SLIDES[slide].note}
+            </p>
           </div>
         </div>
 
@@ -902,21 +868,6 @@ export default function LandingPage() {
             <source src={HERO_SLIDES[slide].bg} type="video/mp4" />
           </video>
           <div className="lp-hero-media-overlay" />
-        </div>
-
-        {/* ── Stats bar — satu elemen marquee ── */}
-        <div className="lp-hero-stats-wrapper">
-          <div className="lp-stats-marquee">
-            <div className="lp-stats-marquee-track">
-              {Array.from({ length: 5 }, () => statCards).flat().map((item, i) => (
-                <div key={`${item.label}-${i}`} className="lp-stats-marquee-item">
-                  <span className="lp-stats-marquee-icon">{item.icon}</span>
-                  <span className="lp-stats-marquee-num">{item.val}</span>
-                  <span className="lp-stats-marquee-label">{item.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
