@@ -515,6 +515,7 @@ export default function LandingPage() {
 
   /* ── Hero Carousel ── */
   const [slide, setSlide] = useState(0)
+  const [statIdx, setStatIdx] = useState(0)
   const [animating, setAnimating] = useState(false)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const goSlideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -523,7 +524,11 @@ export default function LandingPage() {
     setAnimating(prev => {
       if (prev) return prev
       if (goSlideTimeoutRef.current) clearTimeout(goSlideTimeoutRef.current)
-      goSlideTimeoutRef.current = setTimeout(() => { setSlide(idx); setAnimating(false) }, 400)
+      goSlideTimeoutRef.current = setTimeout(() => {
+        setSlide(idx)
+        setStatIdx(i => (i + 1) % statCards.length)
+        setAnimating(false)
+      }, 400)
       return true
     })
   }, [])
@@ -899,17 +904,13 @@ export default function LandingPage() {
               {HERO_SLIDES[slide].note}
             </p>
 
-            {/* Info statistik ringkas */}
-            <div className="lp-hero-stats-grid">
-              {statCards.map(item => (
-                <div key={item.label} className="lp-hero-stat">
-                  <span className="lp-hero-stat-icon">{item.icon}</span>
-                  <div>
-                    <span className="lp-hero-stat-num">{item.val}</span>
-                    <span className="lp-hero-stat-label">{item.label}</span>
-                  </div>
-                </div>
-              ))}
+            {/* Info statistik — berganti mengikuti slide */}
+            <div key={`stat-${statIdx}`} className="lp-hero-stat-card lp-slide-fade">
+              <span className="lp-hero-stat-icon">{statCards[statIdx].icon}</span>
+              <div>
+                <span className="lp-hero-stat-num">{statCards[statIdx].val}</span>
+                <span className="lp-hero-stat-label">{statCards[statIdx].label}</span>
+              </div>
             </div>
           </div>
         </div>
