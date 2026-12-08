@@ -118,7 +118,8 @@ const NAV_LINKS = [
 
 const HERO_SLIDES = [
   {
-    bg: '/video/video1.mp4',
+    img: '/gambar/hero-kampus.jpg',
+    alt: 'Kampus SMANKO dengan lapangan olahraga',
     headline: 'Bergabung Bersama',
     headline2: 'Juara Kami',
     sub: 'Menjadi Legenda Olahraga Masa Depan.',
@@ -128,7 +129,8 @@ const HERO_SLIDES = [
     ],
   },
   {
-    bg: '/video/video2.mp4',
+    img: '/gambar/hero-voli-indoor.jpg',
+    alt: 'Siswa SMANKO berlatih voli di gedung olahraga',
     headline: 'Sistem Penilaian',
     headline2: 'Terukur & Transparan',
     sub: 'Setiap perkembangan siswa dicatat secara digital — dari keterampilan teknis hingga prestasi kompetisi nasional dan internasional.',
@@ -138,7 +140,8 @@ const HERO_SLIDES = [
     ],
   },
   {
-    bg: '/video/video3.mp4',
+    img: '/gambar/hero-voli-outdoor.jpg',
+    alt: 'Pertandingan voli siswa SMANKO',
     headline: 'Galeri Juara',
     headline2: 'Di Pentas Dunia',
     sub: 'Dokumentasi prestasi siswa SMANKO dari pentas kecamatan hingga internasional.',
@@ -920,9 +923,7 @@ export default function LandingPage() {
 
         {/* ── Right panel: dynamic athletic media ── */}
         <div className="lp-hero-media">
-          <video key={slide} autoPlay muted loop playsInline>
-            <source src={HERO_SLIDES[slide].bg} type="video/mp4" />
-          </video>
+          <img key={slide} src={HERO_SLIDES[slide].img} alt={HERO_SLIDES[slide].alt} />
           <div className="lp-hero-media-overlay" />
         </div>
       </section>
