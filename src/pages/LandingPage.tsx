@@ -407,6 +407,39 @@ function Top3Sidebar({ caborList }: { caborList: any[] }) {
 }
 
 /* ════════════════════════════════════════════════════════════
+   COUNTUP ANIMATION
+   ════════════════════════════════════════════════════════════ */
+function CountUp({ value, suffix = '', duration = 2000 }: { value: number; suffix?: string; duration?: number }) {
+  const [display, setDisplay] = useState(0)
+  const prevRef = useRef(0)
+  const rafRef = useRef<number>()
+
+  useEffect(() => {
+    const startVal = prevRef.current
+    const diff = value - startVal
+    if (diff === 0) return
+    const startTime = performance.now()
+
+    const step = (now: number) => {
+      const elapsed = now - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setDisplay(Math.round(startVal + diff * eased))
+      if (progress < 1) {
+        rafRef.current = requestAnimationFrame(step)
+      } else {
+        prevRef.current = value
+      }
+    }
+
+    rafRef.current = requestAnimationFrame(step)
+    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current) }
+  }, [value, duration])
+
+  return <>{display}{suffix}</>
+}
+
+/* ════════════════════════════════════════════════════════════
    MAIN COMPONENT
    ════════════════════════════════════════════════════════════ */
 export default function LandingPage() {
@@ -732,6 +765,15 @@ export default function LandingPage() {
 
   useEffect(() => { setPage(1); setSelectedSiswaDetail(null) }, [search, caborFilter])
 
+  /* ─── Stat numbers ─── */
+  const stats = data?.stats
+  const statCards = [
+    { icon: <Users size={18} />, val: loading ? '—' : <CountUp value={stats?.total_siswa ?? 0} />, label: 'Siswa Aktif' },
+    { icon: <Zap size={18} />, val: loading ? '—' : <CountUp value={stats?.total_cabor ?? 0} />, label: 'Cabang Olahraga' },
+    { icon: <Trophy size={18} />, val: loading ? '—' : <CountUp value={stats?.total_berprestasi ?? 0} />, label: 'Siswa Berprestasi' },
+    { icon: <Medal size={18} />, val: loading ? '—' : <CountUp value={stats?.total_pelatih ?? 0} />, label: 'Pelatih Aktif' },
+  ]
+
   /* ─── RENDER ─── */
   return (
     <div style={{ fontFamily: "'Poppins', sans-serif", minHeight: '100vh', background: '#f0f4ff', overflowX: 'clip', width: '100%' }}>
@@ -856,6 +898,19 @@ export default function LandingPage() {
             <p key={`note-${slide}`} className="lp-hero-note lp-slide-fade">
               {HERO_SLIDES[slide].note}
             </p>
+
+            {/* Info statistik ringkas */}
+            <div className="lp-hero-stats-grid">
+              {statCards.map(item => (
+                <div key={item.label} className="lp-hero-stat">
+                  <span className="lp-hero-stat-icon">{item.icon}</span>
+                  <div>
+                    <span className="lp-hero-stat-num">{item.val}</span>
+                    <span className="lp-hero-stat-label">{item.label}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
