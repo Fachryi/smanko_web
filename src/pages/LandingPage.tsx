@@ -781,6 +781,7 @@ export default function LandingPage() {
     { icon: <Trophy size={18} />, val: loading ? '—' : <CountUp value={stats?.total_berprestasi ?? 0} />, label: 'Siswa Berprestasi' },
     { icon: <Medal size={18} />, val: loading ? '—' : <CountUp value={stats?.total_pelatih ?? 0} />, label: 'Pelatih Aktif' },
   ]
+  const statPairOffset = (statIdx % 2) * 2
 
   /* ─── RENDER ─── */
   return (
@@ -902,19 +903,48 @@ export default function LandingPage() {
               </button>
             </div>
 
-            {/* Keterangan slide — berganti mengikuti tombol */}
-            <p key={`note-${slide}`} className="lp-hero-note lp-slide-fade">
-              {HERO_SLIDES[slide].note}
-            </p>
-
-            {/* Info statistik — berganti mengikuti slide */}
-            <div key={`stat-${statIdx}`} className="lp-hero-stat-card lp-slide-fade">
-              <span className="lp-hero-stat-icon">{statCards[statIdx].icon}</span>
-              <div>
-                <span className="lp-hero-stat-num">{statCards[statIdx].val}</span>
-                <span className="lp-hero-stat-label">{statCards[statIdx].label}</span>
+            {isDesktop ? (
+              /* Desktop: keterangan menyatu di dalam kotak panjang */
+              <div className="lp-hero-stat-card lp-hero-stat-card-wide">
+                <p key={`note-${slide}`} className="lp-hero-note lp-hero-note-inline lp-slide-fade">
+                  {HERO_SLIDES[slide].note}
+                </p>
+                <div className="lp-hero-stat-divider" />
+                <div key={`stat-${statIdx}`} className="lp-hero-stat-main lp-slide-fade">
+                  <span className="lp-hero-stat-icon">{statCards[statIdx].icon}</span>
+                  <div>
+                    <span className="lp-hero-stat-num">{statCards[statIdx].val}</span>
+                    <span className="lp-hero-stat-label">{statCards[statIdx].label}</span>
+                  </div>
+                </div>
               </div>
-            </div>
+            ) : (
+              <>
+                {/* Mobile: keterangan di luar kotak */}
+                <p key={`note-${slide}`} className="lp-hero-note lp-slide-fade">
+                  {HERO_SLIDES[slide].note}
+                </p>
+
+                {/* Mobile: kotak 2 statistik, berganti pasangan tiap slide */}
+                <div key={`stat-${statIdx}`} className="lp-hero-stat-card lp-hero-stat-card-pair lp-slide-fade">
+                  <div className="lp-hero-stat-item">
+                    <span className="lp-hero-stat-icon">{statCards[statPairOffset].icon}</span>
+                    <div>
+                      <span className="lp-hero-stat-num">{statCards[statPairOffset].val}</span>
+                      <span className="lp-hero-stat-label">{statCards[statPairOffset].label}</span>
+                    </div>
+                  </div>
+                  <div className="lp-hero-stat-divider" />
+                  <div className="lp-hero-stat-item">
+                    <span className="lp-hero-stat-icon">{statCards[statPairOffset + 1].icon}</span>
+                    <div>
+                      <span className="lp-hero-stat-num">{statCards[statPairOffset + 1].val}</span>
+                      <span className="lp-hero-stat-label">{statCards[statPairOffset + 1].label}</span>
+                    </div>
+                  </div>
+                </div>
+              </>
+            )}
           </div>
         </div>
 
