@@ -2196,7 +2196,8 @@ tbody td {
 @media (max-width: 768px) {
   .lp-hero-split {
     grid-template-columns: 1fr;
-    min-height: 620px;
+    min-height: 100vh;
+    min-height: 100svh;
   }
   .lp-hero-media {
     position: absolute; inset: 0; z-index: 0;
