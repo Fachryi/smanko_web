@@ -205,7 +205,7 @@ export async function printAlumniDetailReport(d: AlumniDetailReportData): Promis
       <td class="center">${Number(r.nilai_kehadiran || 0).toFixed(2)}</td>
       <td class="center bold" style="color:${PREDIKAT_COLOR[r.predikat] || '#111'}">${Number(r.nilai_akhir || 0).toFixed(2)}</td>
       <td class="center" style="color:${PREDIKAT_COLOR[r.predikat] || '#111'};font-weight:700;font-size:8.5pt">${r.predikat || '-'}</td>
-      <td class="center"><span style="background:${r.status==='final'?'#dcfce7':'#fef9c3'};color:${r.status==='final'?'#166534':'#92400e'};padding:2px 6px;border-radius:4px;font-size:8pt">${r.status === 'final' ? 'Final' : 'Draft'}</span></td>
+      <td class="center no-print"><span style="background:${r.status==='final'?'#dcfce7':'#fef9c3'};color:${r.status==='final'?'#166534':'#92400e'};padding:2px 6px;border-radius:4px;font-size:8pt">${r.status === 'final' ? 'Final' : 'Draft'}</span></td>
       <td>${r.nama_guru || '-'}</td>
     </tr>`).join('')
 
@@ -275,7 +275,7 @@ export async function printAlumniDetailReport(d: AlumniDetailReportData): Promis
 
   .footer { margin-top:16px;border-top:1px solid #dee2e6;padding-top:8px;font-size:8pt;color:#888;display:flex;justify-content:space-between; }
 
-  @media print { body{padding:8mm 12mm 8mm;} @page{size:A4 landscape;margin:0;} }
+  @media print { body{padding:8mm 12mm 8mm;} @page{size:A4 landscape;margin:0;} .no-print{display:none !important;} }
 </style>
 </head>
 <body>
@@ -318,7 +318,7 @@ export async function printAlumniDetailReport(d: AlumniDetailReportData): Promis
       <th class="center">Kehadiran</th>
       <th class="center">Nilai Akhir</th>
       <th class="center">Predikat</th>
-      <th class="center">Status</th>
+      <th class="center no-print">Status</th>
       <th>Guru Penilai</th>
     </tr>
   </thead>

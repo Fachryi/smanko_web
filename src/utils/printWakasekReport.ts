@@ -72,7 +72,7 @@ export async function printWakasekReport(d: WakasekReportData): Promise<void> {
         <td class="center">${parseFloat(String(s.nilai_kehadiran)).toFixed(2)} <small>(${s.persen_hadir}%)</small></td>
         <td class="center bold" style="color:${prColor(s.predikat)}">${parseFloat(String(s.nilai_akhir)).toFixed(2)}</td>
         <td class="center" style="color:${prColor(s.predikat)};font-weight:700;font-size:9pt">${s.predikat}</td>
-        <td class="center"><span style="background:${s.status==='final'?'#dcfce7':'#fef9c3'};color:${s.status==='final'?'#166534':'#92400e'};padding:2px 6px;border-radius:4px;font-size:8pt">${s.status === 'final' ? 'Final' : 'Draft'}</span></td>
+        <td class="center no-print"><span style="background:${s.status==='final'?'#dcfce7':'#fef9c3'};color:${s.status==='final'?'#166534':'#92400e'};padding:2px 6px;border-radius:4px;font-size:8pt">${s.status === 'final' ? 'Final' : 'Draft'}</span></td>
       </tr>`).join('')
     return `
       <div class="kelas-section">
@@ -94,7 +94,7 @@ export async function printWakasekReport(d: WakasekReportData): Promise<void> {
               <th class="center">Kehadiran</th>
               <th class="center">Nilai Akhir</th>
               <th class="center">Predikat</th>
-              <th class="center">Status</th>
+              <th class="center no-print">Status</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -145,7 +145,7 @@ export async function printWakasekReport(d: WakasekReportData): Promise<void> {
 
   .footer { margin-top:16px;border-top:1px solid #dee2e6;padding-top:8px;font-size:8pt;color:#888;display:flex;justify-content:space-between; }
 
-  @media print { body{padding:8mm 12mm 8mm;} @page{size:A4 landscape;margin:0;} .kelas-section{page-break-inside:avoid;} }
+  @media print { body{padding:8mm 12mm 8mm;} @page{size:A4 landscape;margin:0;} .kelas-section{page-break-inside:avoid;} .no-print{display:none !important;} .overview-grid{grid-template-columns:repeat(3,1fr);} }
 </style>
 </head>
 <body>
@@ -166,7 +166,7 @@ export async function printWakasekReport(d: WakasekReportData): Promise<void> {
 
 <div class="overview-grid">
   <div class="ov-box"><div class="ov-label">Total Siswa</div><div class="ov-val">${d.overview.total_siswa}</div></div>
-  <div class="ov-box"><div class="ov-label">Sudah Dinilai (${pct}%)</div><div class="ov-val">${d.overview.total_dinilai}</div></div>
+  <div class="ov-box no-print"><div class="ov-label">Sudah Dinilai (${pct}%)</div><div class="ov-val">${d.overview.total_dinilai}</div></div>
   <div class="ov-box"><div class="ov-label">Rata-rata Keseluruhan</div><div class="ov-val">${parseFloat(String(d.overview.rata_rata)).toFixed(2)}</div></div>
   <div class="ov-box"><div class="ov-label">Nilai Tertinggi</div><div class="ov-val">${parseFloat(String(d.overview.tertinggi)).toFixed(2)}</div></div>
 </div>

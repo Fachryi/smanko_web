@@ -187,6 +187,9 @@ export async function printStudentReport(d: StudentReportData): Promise<void> {
 
     /* Sembunyikan kop normal (screen) saat print */
     .screen-header { display: none !important; }
+
+    /* Sembunyikan status penilaian di cetak PDF */
+    .no-print { display: none !important; }
   }
 
   @media screen {
@@ -386,7 +389,7 @@ export async function printStudentReport(d: StudentReportData): Promise<void> {
 <!-- ── JUDUL ── -->
 <div class="doc-title">
   <h2>Laporan Penilaian Cabang Olahraga</h2>
-  <div class="ta">Tahun Ajaran: ${d.tahunAjaran} &nbsp;|&nbsp; Status: ${statusLabel}</div>
+  <div class="ta">Tahun Ajaran: ${d.tahunAjaran}<span class="no-print"> &nbsp;|&nbsp; Status: ${statusLabel}</span></div>
 </div>
 
 <!-- ── INFO SISWA ── -->
@@ -490,7 +493,7 @@ export async function printStudentReport(d: StudentReportData): Promise<void> {
     <div style="flex:1;margin:0 20px;border-top:1px dashed ${clr};opacity:0.6"></div>
     <div class="final-predikat">
       <div class="ptxt">${d.penilaian.predikat}</div>
-      <div class="pstatus">${statusLabel}</div>
+      <div class="pstatus no-print">${statusLabel}</div>
     </div>
   </div>
   <div class="formula-box">
